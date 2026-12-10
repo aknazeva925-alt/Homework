@@ -1,12 +1,39 @@
 ﻿#include <iostream>
 #include <string>
 #include <stack>
+#include <queue>
 
 using namespace std;
 
 int main()
 {
 	setlocale(0, "");
+
+	//1
+	string polyndrom = "aboba";
+	queue<char> polQueue;
+	stack<char> polStack;
+
+	for (char symbol : polyndrom) {
+		polStack.push(symbol);
+		polQueue.push(symbol);
+	}
+
+	bool isPolyndrome = true;
+
+	while (!polStack.empty() && !polQueue.empty()) {
+		if (polStack.top() != polQueue.front()) {
+			isPolyndrome = false;
+			break;
+		}
+		cout << "" << endl;
+		polStack.pop();
+		polQueue.pop();
+	}
+
+	cout << "1. Является ли палиндромом слово " << polyndrom << "? " << endl << (isPolyndrome == 1 ? "Да." : "Нет") << endl << endl;
+
+	//2
 	stack<char> st;
 
 	string fgds = "(){(})";
@@ -39,10 +66,10 @@ int main()
 	}
 
 	if (answer == true && (fgds.length() - parity) % 2 == 0) {
-		cout << endl << "Баланс строк соблюден";
+		cout << endl << "2. Баланс строк соблюден";
 	}
 	else {
-		cout << endl << "Баланс строк не соблюден";
+		cout << endl << "2. Баланс строк не соблюден";
 
 	}
 
